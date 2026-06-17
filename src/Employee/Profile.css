@@ -1,0 +1,136 @@
+.profilecontainer {
+  width: 100%;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+
+.profilehead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 25px;
+  background: #fff;
+  border-bottom: 1px solid black;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.profilehead div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profilehead h2 {
+  margin: 0;
+  color: #222;
+}
+
+.profilehead p {
+  margin: 0;
+  color: #666;
+}
+
+.profilehead h4 {
+  margin: 0;
+  color: #444;
+}
+
+.profilehead button {
+  width: 120px;
+  padding: 10px;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.profilehead button:hover {
+  background: #0056b3;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .profilecontainer {
+    width: 90%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .profilehead {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .profilehead button {
+    width: 100%;
+  }
+
+  .profilecontainer {
+    width: 95%;
+  }
+}
+
+.job-description {
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  line-height: 1.6;
+}
+
+.job-description h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #111;
+  text-transform: capitalize;
+}
+
+.job-description h4 {
+  margin-top: 15px;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 18px;
+}
+
+.job-description p {
+  color: #555;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.job-description ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.job-description ul li {
+  margin-bottom: 8px;
+  color: #444;
+  font-size: 15px;
+  list-style-type: disc;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .job-description {
+    padding: 18px;
+  }
+
+  .job-description h3 {
+    font-size: 20px;
+  }
+
+  .job-description h4 {
+    font-size: 16px;
+  }
+
+  .job-description p,
+  .job-description ul li {
+    font-size: 14px;
+  }
+}
