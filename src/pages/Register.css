@@ -1,183 +1,217 @@
-.register-container {
-  width: 100%;
-  min-height: 100vh;
+/* General Wrapper */
+.employee-page-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f4f6f9;
+  min-height: 100vh;
+  background-color: #f0f4f8;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   padding: 20px;
+  box-sizing: border-box;
 }
 
-.register-box {
-  width: 900px;
+/* Main Container */
+.employee-container {
   display: flex;
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  max-width: 950px;
+  width: 100%;
+  position: relative;
+  align-items: stretch;
+  background: #f0f4f8;
+  border-radius: 8px;
+}
+
+/* --- Left Panel --- */
+.employee-left-panel {
+  flex: 1;
+  margin-top: 150px;
+  height: 300px;
+  background-color: #f8fbff;
+  padding: 40px;
+  border-radius: 8px 0 0 8px;
+  border-right: 1px solid #e0eaf5;
+  display: flex;
+  flex-direction: column;
+}
+
+.employee-brand-logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #4a90e2;
+  margin-bottom: 30px;
+}
+
+.employee-panel-title {
+  color: #091e42;
+  font-size: 22px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.employee-benefits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px 0;
+  color: #333;
+  font-size: 15px;
+}
+
+.employee-benefits-list li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.check-icon {
+  width: 18px;
+  height: 18px;
+  color: #4a90e2;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.illustration-container {
+  margin-top: auto;
+  text-align: center;
+  padding-top: 20px;
+}
+
+.illustration-placeholder img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* --- Right Panel (Form) --- */
+.employee-right-panel {
+  flex: 1.2;
+  padding: 40px;
+  border-radius: 0 8px 8px 0;
+  background-color: #ffffff;
+}
+
+.employee-form-title {
+  color: #091e42;
+  font-size: 24px;
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.employee-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.employee-input-group {
+  margin-bottom: 18px;
   position: relative;
 }
 
-/* Left */
-.left-section {
-  width: 40%;
-  background: linear-gradient(135deg, #007bff, #0056b3);
-  color: #fff;
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.left-section .logo {
-  font-size: 22px;
-  font-weight: bold;
-  margin-bottom: 20px;
-}
-
-.left-section h1 {
-  font-size: 26px;
-  margin-bottom: 15px;
-}
-
-.left-section p {
-  font-size: 15px;
-  opacity: 0.9;
-}
-
-/* Right */
-.right-section {
-  width: 60%;
-  padding: 40px;
-}
-
-.right-section h2 {
-  margin-bottom: 20px;
-  font-size: 22px;
-}
-
-/* Inputs */
-.input-group {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 16px;
-}
-
-.input-group label {
-  font-size: 14px;
+.employee-input-group label {
+  display: block;
+  font-size: 13px;
+  color: #091e42;
+  font-weight: 600;
   margin-bottom: 6px;
 }
 
-/* normal input */
-.input-group input {
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+.employee-input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
   outline: none;
+  transition: border-color 0.2s;
 }
 
-.input-group input:focus {
-  border-color: #007bff;
+.employee-input-group input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1);
 }
 
-/* Password Box */
-.password-box {
+.employee-password-wrapper {
+  position: relative;
+}
+
+.icon-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  cursor: pointer;
   display: flex;
   align-items: center;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 0 10px;
+  justify-content: center;
+  padding: 4px;
 }
 
-.password-box input {
-  flex: 1;
+.icon-toggle:hover {
+  color: #4a90e2;
+}
+
+.employee-error {
+  color: #d93025;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+.employee-submit-btn {
+  background-color: #4a90e2;
+  color: white;
   border: none;
-  outline: none;
-  padding: 10px;
+  padding: 14px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s;
 }
 
-.password-box span {
-  cursor: pointer;
-  font-size: 18px;
+.employee-submit-btn:hover {
+  background-color: #357abd;
+}
+
+.employee-login-text {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
   color: #555;
 }
 
-/* Checkbox */
-.checkbox-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.checkbox-group input {
-  width: auto;
-}
-
-/* Button */
-.register-btn {
-  width: 100%;
-  padding: 12px;
-  background: #007bff;
-  border: none;
-  color: #fff;
-  border-radius: 6px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.register-btn:hover {
-  background: #0056b3;
-}
-
-/* Login */
-.login-text {
-  text-align: center;
-  margin-top: 15px;
-}
-
-.login-text span a {
-  color: #007bff;
+.employee-login-text a {
+  color: #4a90e2;
+  font-weight: 600;
   text-decoration: none;
+  margin-left: 5px;
 }
 
-/* Switch */
-.switch-user {
-  position: absolute;
-  top: 15px;
-  right: 15px;
+.employee-login-text a:hover {
+  text-decoration: underline;
 }
 
-.switch-user button {
-  padding: 8px 15px;
-  border: none;
-  border-radius: 20px;
-  background: #222;
-  color: white;
-  cursor: pointer;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .register-box {
+/* --- Responsive Layout --- */
+@media (max-width: 800px) {
+  .employee-container {
     flex-direction: column;
-    width: 100%;
   }
-
-  .left-section,
-  .right-section {
-    width: 100%;
+  
+  .employee-left-panel {
+    border-radius: 8px 8px 0 0;
+    border-right: none;
+    border-bottom: 1px solid #e0eaf5;
+    padding: 30px 20px;
   }
-
-  .switch-user {
-    position: static;
-    text-align: right;
-    margin-bottom: 10px;
+  
+  .employee-right-panel {
+    border-radius: 0 0 8px 8px;
+    padding: 30px 20px;
   }
-}
-
-.error {
-  color: red;
-  font-size: 12px;
-  margin-top: 5px;
-  display: block;
 }

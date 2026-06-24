@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+
 import "./Register.css";
 
 function Register() {
-  const [userType, setUserType] = useState("employee");
-
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -15,7 +15,6 @@ function Register() {
     password: "",
     confirmPassword: "",
     mobile: "",
-    companyName: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -36,9 +35,7 @@ function Register() {
 
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
-    } else if (
-      !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)
-    ) {
+    } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)) {
       newErrors.email = "Invalid email address";
     }
 
@@ -60,15 +57,7 @@ function Register() {
       newErrors.mobile = "Enter a valid 10-digit mobile number";
     }
 
-    if (
-      userType === "employer" &&
-      !formData.companyName.trim()
-    ) {
-      newErrors.companyName = "Company Name is required";
-    }
-
     setErrors(newErrors);
-
     return Object.keys(newErrors).length === 0;
   };
 
@@ -78,35 +67,30 @@ function Register() {
     if (!validateForm()) return;
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            ...formData,
-            userType,
-          }),
-        }
-      );
+      const response = await fetch("http://localhost:5000/api/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...formData,
+          userType: "employee",
+        }),
+      });
 
       const data = await response.json();
 
       if (response.ok) {
         alert("Registration Successful!");
-
         setFormData({
           fullName: "",
           email: "",
           password: "",
           confirmPassword: "",
           mobile: "",
-          companyName: "",
         });
-
         console.log(data);
+        navigate('/'); // Redirect to login after successful registration
       } else {
         alert(data.message);
       }
@@ -117,79 +101,56 @@ function Register() {
   };
 
   return (
-    <div className="register-container">
-      <div className="register-box">
+    <div className="employee-page-wrapper">
+      <div className="employee-container">
+        
+        {/* Left Panel - Branding & Info */}
+        <div className="employee-left-panel">
+          <div className="employee-brand-logo">HireSphere</div>
+          <h2 className="employee-panel-title">Build Your Career With Us</h2>
+          
+          <ul className="employee-benefits-list">
+            <li>
+              <svg className="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Join thousands of job seekers.
+            </li>
+            <li>
+              <svg className="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Find your dream job easily.
+            </li>
+            <li>
+              <svg className="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Get relevant job recommendations.
+            </li>
+          </ul>
 
-        {/* Toggle User */}
-        <div className="switch-user">
-          {userType === "employee" ? (
-            <button
-              type="button"
-              onClick={() => setUserType("employer")}
-            >
-              Employer
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setUserType("employee")}
-            >
-              Employee
-            </button>
-          )}
+          <div className="illustration-container">
+            <div className="illustration-placeholder">
+               {/* <img src="https://via.placeholder.com/300x150/e0eaf5/4a90e2?text=Join+HireSphere" alt="Career Illustration" /> */}
+            </div>
+          </div>
         </div>
 
-        {/* Left Section */}
-        <div className="left-section">
-          <div className="logo">HireSphere</div>
+        {/* Right Panel - Registration Form */}
+        <div className="employee-right-panel">
+          <h2 className="employee-form-title">Create Employee Account</h2>
 
-          <h1>
-            {userType === "employee"
-              ? "Build Your Career With Us"
-              : "Hire The Best Talent"}
-          </h1>
-
-          <p>
-            {userType === "employee"
-              ? "Join thousands of job seekers and find your dream job."
-              : "Post jobs and connect with top candidates."}
-          </p>
-        </div>
-
-        {/* Right Section */}
-        <div className="right-section">
-          <h2>
-            Create {userType === "employee"
-              ? "Employee"
-              : "Employer"} Account
-          </h2>
-
-          <form onSubmit={handleSubmit}>
-
-            {/* Full Name */}
-            <div className="input-group">
+          <form className="employee-form" onSubmit={handleSubmit}>
+            
+            <div className="employee-input-group">
               <label>Full Name</label>
               <input
                 type="text"
                 name="fullName"
                 value={formData.fullName}
                 onChange={handleChange}
-                placeholder={
-                  userType === "employee"
-                    ? "Enter your full name"
-                    : "Enter company contact person"
-                }
+                placeholder="Enter your full name"
               />
-              {errors.fullName && (
-                <small className="error">
-                  {errors.fullName}
-                </small>
-              )}
+              {errors.fullName && <span className="employee-error">{errors.fullName}</span>}
             </div>
 
-            {/* Email */}
-            <div className="input-group">
-              <label>Email</label>
+            <div className="employee-input-group">
+              <label>Email ID</label>
               <input
                 type="email"
                 name="email"
@@ -197,18 +158,12 @@ function Register() {
                 onChange={handleChange}
                 placeholder="Enter your email"
               />
-              {errors.email && (
-                <small className="error">
-                  {errors.email}
-                </small>
-              )}
+              {errors.email && <span className="employee-error">{errors.email}</span>}
             </div>
 
-            {/* Password */}
-            <div className="input-group">
+            <div className="employee-input-group">
               <label>Password</label>
-
-              <div className="password-box">
+              <div className="employee-password-wrapper">
                 <input
                   type={showPassword ? "text" : "password"}
                   name="password"
@@ -216,70 +171,32 @@ function Register() {
                   onChange={handleChange}
                   placeholder="Enter password"
                 />
-
-                <span
-                  onClick={() =>
-                    setShowPassword(!showPassword)
-                  }
-                >
-                  {showPassword ? (
-                    <FaEyeSlash />
-                  ) : (
-                    <FaEye />
-                  )}
+                <span className="icon-toggle" onClick={() => setShowPassword(!showPassword)}>
+                  {showPassword ? <FaEyeSlash /> : <FaEye />}
                 </span>
               </div>
-
-              {errors.password && (
-                <small className="error">
-                  {errors.password}
-                </small>
-              )}
+              {errors.password && <span className="employee-error">{errors.password}</span>}
             </div>
 
-            {/* Confirm Password */}
-            <div className="input-group">
+            <div className="employee-input-group">
               <label>Confirm Password</label>
-
-              <div className="password-box">
+              <div className="employee-password-wrapper">
                 <input
-                  type={
-                    showConfirmPassword
-                      ? "text"
-                      : "password"
-                  }
+                  type={showConfirmPassword ? "text" : "password"}
                   name="confirmPassword"
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   placeholder="Confirm Password"
                 />
-
-                <span
-                  onClick={() =>
-                    setShowConfirmPassword(
-                      !showConfirmPassword
-                    )
-                  }
-                >
-                  {showConfirmPassword ? (
-                    <FaEyeSlash />
-                  ) : (
-                    <FaEye />
-                  )}
+                <span className="icon-toggle" onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
+                  {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
                 </span>
               </div>
-
-              {errors.confirmPassword && (
-                <small className="error">
-                  {errors.confirmPassword}
-                </small>
-              )}
+              {errors.confirmPassword && <span className="employee-error">{errors.confirmPassword}</span>}
             </div>
 
-            {/* Mobile */}
-            <div className="input-group">
+            <div className="employee-input-group">
               <label>Mobile Number</label>
-
               <input
                 type="tel"
                 name="mobile"
@@ -287,56 +204,19 @@ function Register() {
                 onChange={handleChange}
                 placeholder="Enter mobile number"
               />
-
-              {errors.mobile && (
-                <small className="error">
-                  {errors.mobile}
-                </small>
-              )}
+              {errors.mobile && <span className="employee-error">{errors.mobile}</span>}
             </div>
 
-            {/* Company Name */}
-            {userType === "employer" && (
-              <div className="input-group">
-                <label>Company Name</label>
-
-                <input
-                  type="text"
-                  name="companyName"
-                  value={formData.companyName}
-                  onChange={handleChange}
-                  placeholder="Enter company name"
-                />
-
-                {errors.companyName && (
-                  <small className="error">
-                    {errors.companyName}
-                  </small>
-                )}
-              </div>
-            )}
-
-            {/* Remember Me */}
-            <div className="checkbox-group">
-              <input type="checkbox" />
-              <label>Remember Me</label>
-            </div>
-
-            {/* Submit */}
-            <button
-              type="submit"
-              className="register-btn"
-            >
+            <button type="submit" className="employee-submit-btn">
               Create Account
             </button>
 
-            <p className="login-text">
-              Already have an account?
-              <Link to="/"> Login</Link>
+            <p className="employee-login-text">
+              Already have an account? <Link to="/">Login here</Link>
             </p>
-
           </form>
         </div>
+
       </div>
     </div>
   );

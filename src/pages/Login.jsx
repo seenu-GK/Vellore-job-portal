@@ -1,15 +1,39 @@
 import React, { useState } from "react";
-import "./Login.css";
 import { Link, useNavigate } from "react-router-dom";
-
+import "../pages/Login.css";
+import joblogo from '../assets/newjob.png'
 function Login() {
   const navigate = useNavigate();
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [showRegisterMenu, setShowRegisterMenu] = useState(false);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  const handleRegisterClick = (userType) => {
+    setShowRegisterMenu(false);
+
+    if (userType === "Employee") {
+      navigate("/registration");
+    } else {
+      navigate("/recruitform");
+    }
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
+
+    // Validation
+    if (!email.trim()) {
+      alert("Email is required");
+      return;
+    }
+
+    if (!password.trim()) {
+      alert("Password is required");
+      return;
+    }
 
     try {
       const response = await fetch(
@@ -31,8 +55,6 @@ function Login() {
       if (response.ok) {
         alert("Login Successful");
 
-        console.log(data);
-
         localStorage.setItem(
           "user",
           JSON.stringify(data.user)
@@ -53,74 +75,166 @@ function Login() {
   };
 
   return (
-    <div className="login-container">
-      <div className="right-section">
-        <h2>Login</h2>
+    <div className="login-page-wrapper">
+      <div className="login-container">
 
-        <form onSubmit={handleLogin}>
-          <div className="input-group">
-            <label>Email</label>
+        {/* Left Side */}
+        <div className="left-panel">
+          <h2 className="panel-title">
+            New to Rejuvine Jobs?
+          </h2>
 
-            <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) =>
-                setEmail(e.target.value)
+          <ul className="benefits-list">
+            <li>
+              ✓ One click apply using your profile
+            </li>
+            <li>
+              ✓ Get relevant job recommendations
+            </li>
+            <li>
+              ✓ Showcase profile to top companies
+            </li>
+            <li>
+              ✓ Track application status easily
+            </li>
+          </ul>
+
+          <div className="register-action-container">
+            <button
+              className="register-btn"
+              onClick={() =>
+                setShowRegisterMenu(
+                  !showRegisterMenu
+                )
               }
-              required
-            />
+            >
+              Register for Free
+            </button>
+
+            {showRegisterMenu && (
+              <div className="register-dropdown">
+                <div
+                  className="register-option"
+                  onClick={() =>
+                    handleRegisterClick(
+                      "Employee"
+                    )
+                  }
+                >
+                  <h4>Job Seeker</h4>
+                  <p>I want to find a job</p>
+                </div>
+
+                <div
+                  className="register-option"
+                  onClick={() =>
+                    handleRegisterClick(
+                      "Employer"
+                    )
+                  }
+                >
+                  <h4>Employer / Recruiter</h4>
+                  <p>
+                    I want to hire candidates
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
 
-          <div className="input-group">
-            <label>Password</label>
-
-            <input
-              type="password"
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) =>
-                setPassword(e.target.value)
-              }
-              required
-            />
+          <div className="illustration-container">
+            <img src={joblogo} width={100} style={{marginTop:"-80px",marginLeft:"180px"}}/>
           </div>
+        </div>
 
-          <div className="options">
-            <label>
-              <input type="checkbox" />
-              Remember Me
-            </label>
+        {/* Right Side Login */}
+        <div className="right-panel">
+          <h2 className="panel-title">Login</h2>
 
-            <a href="/">Forgot Password?</a>
-          </div>
-
-          <button
-            type="submit"
-            className="login-btn"
+          <form
+            className="login-form"
+            onSubmit={handleLogin}
           >
-            Login
-          </button>
+            <div className="input-group">
+              <label>Email</label>
 
-          <div className="social-login">
+              <input
+                type="email"
+                placeholder="Enter Email"
+                value={email}
+                onChange={(e) =>
+                  setEmail(e.target.value)
+                }
+                required
+              />
+            </div>
+
+            <div className="input-group">
+              <label>Password</label>
+
+              <div className="password-input-wrapper">
+                <input
+                  type={
+                    showPassword
+                      ? "text"
+                      : "password"
+                  }
+                  placeholder="Enter Password"
+                  value={password}
+                  onChange={(e) =>
+                    setPassword(
+                      e.target.value
+                    )
+                  }
+                  required
+                />
+
+                <span
+                  className="show-hide-btn"
+                  onClick={() =>
+                    setShowPassword(
+                      !showPassword
+                    )
+                  }
+                >
+                  {showPassword
+                    ? "Hide"
+                    : "Show"}
+                </span>
+              </div>
+            </div>
+
+            <div className="forgot-password">
+              <Link to="/forgot-password">
+                Forgot Password?
+              </Link>
+            </div>
+
+            <button
+              type="submit"
+              className="login-btn"
+            >
+              Login
+            </button>
+
+            <div className="divider">
+              <span>Or</span>
+            </div>
+
             <button
               type="button"
-              className="google-btn"
+              className="google-signin-btn"
             >
-              Login with Google
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg"
+                alt="Google"
+                className="google-icon"
+              />
+              Sign in with Google
             </button>
-          </div>
+          </form>
+        </div>
 
-          <p className="register-text">
-            Don’t have an account?
-            <span>
-              {" "}
-              <Link to="/registration">
-                Register
-              </Link>
-            </span>
-          </p>
-        </form>
       </div>
     </div>
   );
