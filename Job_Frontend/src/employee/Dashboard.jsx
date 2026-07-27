@@ -1,12 +1,20 @@
 import React from 'react'
-import EmployeeNav from './EmployeeNav.jsx'
+import EmployeeNav from './navbar/EmployeeNav.jsx'
 import { useEffect } from 'react';
 import axios from 'axios';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
+import Footer from './navbar/Footer.jsx';
 
 const Dashboard = () => {
-  const token=localStorage.getItem('token');
-  useEffect(()=>{protectToken()},[])
+ const navigate=useNavigate()
+ const token=localStorage.getItem('token');
+  useEffect(()=>{
+     const token=localStorage.getItem('token');
+
+     if(!token){
+      navigate('/login')
+     }
+    protectToken()},[])
 
     const protectToken=async()=>{
       try{
@@ -16,13 +24,14 @@ const Dashboard = () => {
           }
         })
       }catch(err){
-        console.log(err.response.data.message)
+        console.log(err.message)
       }
     }
   return (
     <>
       <EmployeeNav/>
       <Outlet/>
+      <Footer/>
     </>
   )
 }

@@ -24,95 +24,93 @@ const JsNav = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const styles = {
-    navbar: {
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      background: "#fff",
-      padding: "15px 40px",
-      borderBottom: "1px solid #e5e7eb",
-      boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
-      position: "sticky",
-      top: 0,
-      zIndex: 1000,
-      flexWrap: "wrap",
-    },
+ const styles = {
+  navbar: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    background: "#ffffff",
+    padding: isMobile ? "15px 20px" : "15px 50px",
+    borderBottom: "1px solid #e5e5e5",
+    boxShadow: "0 2px 10px rgba(0,0,0,0.06)",
+    position: "sticky",
+    top: 0,
+    zIndex: 1000,
+    flexWrap: "wrap",
+  },
 
-    logo: {
-      color: "#111827",
-      fontSize: "28px",
-      fontWeight: "700",
-      textDecoration: "none",
-      letterSpacing: "1px",
-    },
+  logo: {
+    color: "#111",
+    fontSize: isMobile ? "24px" : "30px",
+    fontWeight: "700",
+    textDecoration: "none",
+    letterSpacing: "1px",
+  },
 
-    menuIcon: {
-      display: isMobile ? "block" : "none",
-      fontSize: "28px",
-      color: "#111827",
-      cursor: "pointer",
-    },
+  menuIcon: {
+    display: isMobile ? "block" : "none",
+    fontSize: "28px",
+    cursor: "pointer",
+    color: "#111",
+  },
 
-    navMenu: {
-      display: isMobile
-        ? mobileMenu
-          ? "flex"
-          : "none"
-        : "flex",
-      flexDirection: isMobile ? "column" : "row",
-      width: isMobile ? "100%" : "auto",
-      gap: "15px",
-      alignItems: "center",
-      marginTop: isMobile ? "20px" : "0",
-    },
+  navMenu: {
+    display: isMobile ? (mobileMenu ? "flex" : "none") : "flex",
+    flexDirection: isMobile ? "column" : "row",
+    alignItems: "center",
+    gap: isMobile ? "12px" : "18px",
+    width: isMobile ? "100%" : "auto",
+    marginTop: isMobile ? "20px" : "0",
+  },
 
-    dropdown: {
-      position: "relative",
-      width: isMobile ? "100%" : "auto",
-    },
+  dropdown: {
+    position: "relative",
+    width: isMobile ? "100%" : "auto",
+  },
 
-    button: {
-      width: isMobile ? "100%" : "auto",
-      background: "#fff",
-      color: "#111827",
-      border: "1px solid #d1d5db",
-      padding: "10px 18px",
-      borderRadius: "8px",
-      cursor: "pointer",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
-      gap: "8px",
-      fontSize: "15px",
-      fontWeight: "600",
-      transition: "0.3s",
-    },
+  button: {
+    width: isMobile ? "100%" : "170px",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "12px 18px",
+    border: "1px solid #dcdcdc",
+    borderRadius: "8px",
+    background: "#ffffff",
+    color: "#111",
+    fontSize: "15px",
+    fontWeight: "600",
+    cursor: "pointer",
+    transition: "all .3s",
+  },
 
-    menu: {
-      position: isMobile ? "static" : "absolute",
-      top: "55px",
-      right: 0,
-      width: isMobile ? "100%" : "230px",
-      background: "#fff",
-      borderRadius: "8px",
-      border: "1px solid #e5e7eb",
-      boxShadow: isMobile
-        ? "none"
-        : "0 8px 20px rgba(0,0,0,.12)",
-      overflow: "hidden",
-      marginTop: isMobile ? "8px" : "0",
-    },
+  menu: {
+    position: isMobile ? "static" : "absolute",
+    top: "55px",
+    right: 0,
+    width: isMobile ? "100%" : "240px",
+    background: "#ffffff",
+    border: "1px solid #e5e5e5",
+    borderRadius: "10px",
+    overflow: "hidden",
+    marginTop: isMobile ? "8px" : "0",
+    boxShadow: isMobile
+      ? "none"
+      : "0 8px 20px rgba(0,0,0,.08)",
+  },
 
-    link: {
-      display: "block",
-      padding: "14px 18px",
-      color: "#111827",
-      textDecoration: "none",
-      fontWeight: "500",
-      borderBottom: "1px solid #f3f4f6",
-    },
-  };
+  link: {
+    display: "block",
+    padding: "14px 18px",
+    textDecoration: "none",
+    color: "#333",
+    fontSize: "15px",
+    fontWeight: "500",
+    borderBottom: "1px solid #f1f1f1",
+    background: "#fff",
+    transition: "all .3s",
+  },
+};
 
   return (
     <nav style={styles.navbar}>

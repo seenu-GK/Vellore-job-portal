@@ -22,15 +22,16 @@ const App = () => {
         <Route path='/registration' element={<Registration/>}/>
         <Route path='/recruiter/registration' element={<EmployeerRegister/>}/>
         <Route path='/login' element={<Login/>}/>
+         <Route path='/recruiter/login' element={<EmployerLogin/>} />
+
         <Route path='/' element={<ProtectRoute>
           <Dashboard/>
         </ProtectRoute>}>
-        <Route path='sj/homepage' element={<Home/>}/>
-        <Route path='sj/profile' element={<Profile/>}/>
-        
+          <Route path='sj/homepage' element={<Home/>}/>
+          <Route path='sj/profile' element={<Profile/>}/>
         </Route>
-        <Route path='*' element={<Notfound/>}/>
-        <Route path='/recruiter/login' element={<EmployerLogin/>} />
+        
+       
         
         <Route path='/recruiter' element={<RecruiterProtect>
           <DashboardRecruiter/>
@@ -38,8 +39,8 @@ const App = () => {
         <Route path='homepage' element={<Homepage/>}/>
         <Route path='myjobs' element={<Jobs/>}/>
         <Route path='profile' element={<ProfileRecruiter/>}/>
-        
         </Route>
+        <Route path='*' element={<Notfound/>}/>
       </Routes>
     </BrowserRouter>
   )
